@@ -1,0 +1,123 @@
+<svg
+  width="64"
+  height="64"
+  viewBox="0 0 64 64"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="Loading"
+>
+  <style>
+    .orbit {
+      transform-origin: 32px 32px;
+      animation: orbit 1.4s cubic-bezier(.55,.05,.35,1) infinite;
+    }
+
+    .node {
+      fill: #110FFF;
+    }
+
+    .core {
+      fill: #110FFF;
+      transform-origin: 32px 32px;
+      animation: corePulse 1.4s ease-in-out infinite;
+    }
+
+    .o2 {
+      animation-delay: -0.09s;
+      opacity: .9;
+    }
+
+    .o3 {
+      animation-delay: -0.18s;
+      opacity: .76;
+    }
+
+    .o4 {
+      animation-delay: -0.27s;
+      opacity: .62;
+    }
+
+    .o5 {
+      animation-delay: -0.36s;
+      opacity: .48;
+    }
+
+    @keyframes orbit {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+
+      42% {
+        transform: rotate(165deg) scale(.84);
+      }
+
+      58% {
+        transform: rotate(205deg) scale(.84);
+      }
+
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    @keyframes corePulse {
+      0%, 100% {
+        transform: rotate(0deg) scale(.72);
+        opacity: .65;
+      }
+
+      48%, 58% {
+        transform: rotate(180deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit,
+      .core {
+        animation-duration: 4s;
+      }
+    }
+  </style>
+
+  <g class="orbit o1">
+    <circle class="node" cx="32" cy="6" r="4"/>
+  </g>
+
+  <g class="orbit o2" transform="rotate(72 32 32)">
+    <circle class="node" cx="32" cy="6" r="4"/>
+  </g>
+
+  <g class="orbit o3" transform="rotate(144 32 32)">
+    <circle class="node" cx="32" cy="6" r="4"/>
+  </g>
+
+  <g class="orbit o4" transform="rotate(216 32 32)">
+    <circle class="node" cx="32" cy="6" r="4"/>
+  </g>
+
+  <g class="orbit o5" transform="rotate(288 32 32)">
+    <circle class="node" cx="32" cy="6" r="4"/>
+  </g>
+
+  <g class="core">
+    <rect
+      x="25"
+      y="25"
+      width="14"
+      height="14"
+      rx="1"
+      transform="rotate(45 32 32)"
+    />
+
+    <rect
+      x="29"
+      y="29"
+      width="6"
+      height="6"
+      fill="white"
+      transform="rotate(45 32 32)"
+    />
+  </g>
+</svg>
