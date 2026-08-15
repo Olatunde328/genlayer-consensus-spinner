@@ -417,3 +417,190 @@ h2 {
     gap: 30px;
   }
 }
+
+/* ==================================
+   V2 SMALL-SIZE OPTIMIZATION
+================================== */
+
+.s16 {
+  --node-size: 3px;
+}
+
+.s16 .core {
+  width: 32%;
+  height: 32%;
+  top: 34%;
+  left: 34%;
+}
+
+.s16 .core::after {
+  width: 34%;
+  height: 34%;
+  top: 33%;
+  left: 33%;
+}
+
+.s24 {
+  --node-size: 4px;
+}
+
+.s24 .core {
+  width: 29%;
+  height: 29%;
+  top: 35.5%;
+  left: 35.5%;
+}
+
+.s32 .core {
+  width: 27%;
+  height: 27%;
+  top: 36.5%;
+  left: 36.5%;
+}
+
+.s16 .o4::before,
+.s16 .o5::before,
+.s24 .o4::before,
+.s24 .o5::before {
+  opacity: 0.72;
+}
+
+/* ==================================
+   V3 CONSENSUS MOTION
+   Orbit → convergence → release
+================================== */
+
+.orbit {
+  transform-origin: 50% 50%;
+  animation-name: consensusCycle;
+  animation-duration: 1.6s;
+  animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+  animation-iteration-count: infinite;
+}
+
+.o1 {
+  --start-angle: 0deg;
+  animation-delay: 0s;
+}
+
+.o2 {
+  --start-angle: 72deg;
+  animation-delay: -0.06s;
+}
+
+.o3 {
+  --start-angle: 144deg;
+  animation-delay: -0.12s;
+}
+
+.o4 {
+  --start-angle: 216deg;
+  animation-delay: -0.18s;
+}
+
+.o5 {
+  --start-angle: 288deg;
+  animation-delay: -0.24s;
+}
+
+@keyframes consensusCycle {
+
+  0% {
+    transform:
+      rotate(var(--start-angle))
+      scale(1);
+  }
+
+  32% {
+    transform:
+      rotate(calc(var(--start-angle) + 115deg))
+      scale(1);
+  }
+
+  48% {
+    transform:
+      rotate(calc(var(--start-angle) + 175deg))
+      scale(.62);
+  }
+
+  60% {
+    transform:
+      rotate(calc(var(--start-angle) + 205deg))
+      scale(.62);
+  }
+
+  76% {
+    transform:
+      rotate(calc(var(--start-angle) + 275deg))
+      scale(.88);
+  }
+
+  100% {
+    transform:
+      rotate(calc(var(--start-angle) + 360deg))
+      scale(1);
+  }
+}
+
+/* Consensus acknowledgement from central core */
+
+.core {
+  animation: consensusCore 1.6s ease-in-out infinite;
+}
+
+@keyframes consensusCore {
+
+  0%,
+  32% {
+    transform: rotate(45deg) scale(.76);
+    opacity: .62;
+  }
+
+  48% {
+    transform: rotate(135deg) scale(.94);
+    opacity: .86;
+  }
+
+  54%,
+  60% {
+    transform: rotate(225deg) scale(1.14);
+    opacity: 1;
+  }
+
+  76% {
+    transform: rotate(315deg) scale(.9);
+    opacity: .82;
+  }
+
+  100% {
+    transform: rotate(405deg) scale(.76);
+    opacity: .62;
+  }
+}
+
+/* Nodes become equally visible during consensus */
+
+@keyframes consensusNode {
+
+  0%,
+  100% {
+    transform: scale(.82);
+  }
+
+  32% {
+    transform: scale(1);
+  }
+
+  52%,
+  60% {
+    transform: scale(1.18);
+  }
+
+  76% {
+    transform: scale(.92);
+  }
+}
+
+.orbit::before {
+  animation: consensusNode 1.6s ease-in-out infinite;
+}
