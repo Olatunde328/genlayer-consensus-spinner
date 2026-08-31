@@ -1,87 +1,72 @@
-# Consensus Orbit — GenLayer Loading Spinner
+# Consensus Convergence
 
-Consensus Orbit is an original animated loading spinner designed for the GenLayer Portal community builder task.
+A production-oriented loading spinner concept for the GenLayer Portal.
 
-It translates GenLayer's consensus idea into motion:
+## Concept
 
-**Reason → converge → consensus → repeat**
+**Consensus Convergence** visualizes independent validators communicating, synchronizing, and reaching a shared consensus around an intelligent-contract core.
 
-Five validator-inspired nodes orbit a central consensus core. Their paths periodically tighten toward the center, visually representing independent reasoning resolving around shared agreement.
+The spinner is designed as a reusable loading asset rather than a decorative animation.
 
-## Why this design
+## Visual language
 
-The Portal spinner needs to be seen repeatedly across loading states, so the design is intentionally:
+The animation contains four distinct visual elements.
 
-- simple enough for frequent use;
-- distinct enough to feel GenLayer-specific;
-- smooth in an infinite loop;
-- readable at small UI sizes;
-- usable on both light and dark backgrounds;
-- lightweight and dependency-free.
+### Validators
 
-## GenLayer Identity
+Six independent nodes surround the central core. They activate at slightly different moments to represent independent participants evaluating a state.
 
-The animation uses GenLayer's Kinetic Cobalt:
+### Communication
 
-`#110FFF`
+Fine network lines connect the validators to the central core. Animated information pulses provide a visual indication of communication.
 
-The central diamond-like consensus core and orbiting validator nodes create the recognizable visual language.
+### Intelligent-contract core
 
-## Motion Concept
+The geometric center represents the shared intelligent-contract execution point. Its pulse acknowledges incoming validator activity.
 
-The animation moves through four phases:
+### Consensus ring
 
-1. Independent orbit
-2. Convergence
-3. Consensus acknowledgement
-4. Release back into orbit
+A rotating segmented ring provides the persistent loading affordance while also representing the eventual convergence of independent participants.
 
-## Included Files
+## Motion sequence
 
-- `spinner.svg` — standalone animated SVG deliverable
-- `index.html` — interactive presentation page
-- `style.css` — CSS implementation and responsive preview
-- `README.md` — design and integration documentation
+The animation follows a continuous four-stage cycle:
 
-## Supported Sizes
+1. **Independent** — validators activate independently.
+2. **Communicate** — signals move through the network.
+3. **Converge** — validator activity synchronizes.
+4. **Consensus** — the central core acknowledges the synchronized state.
 
-- 16px
-- 24px
-- 32px
-- 48px
+The cycle then repeats for continuous loading states.
 
-The preferred Portal implementation size is around **24–32px**.
+## Portal-ready characteristics
 
-## Light and Dark Mode
-
-The preview demonstrates the spinner on both light and dark Portal-style backgrounds.
-
-## Accessibility
-
-- accessible loading labels
-- scalable SVG geometry
+- Native SVG
+- No JavaScript dependency
+- No external animation library
+- Scalable from 16px to large loading states
+- Transparent background
+- Lightweight CSS/SVG animation
+- Works on light and dark surfaces
+- Accessible SVG labeling
 - `prefers-reduced-motion` support
+- Self-contained reusable asset
 
-## Technology
+## Files
 
-Built entirely with SVG, CSS animations, and HTML.
+- `spinner.svg` — reusable production spinner
+- `index.html` — visual demonstration and size testing
+- `style.css` — demo presentation styles
+- `README.md` — concept and implementation documentation
 
-No JavaScript or animation framework is required.
+## Design goal
 
-## Standalone Usage
+A loading indicator should communicate more than "something is happening."
 
-```html
-<img src="./spinner.svg" width="32" height="32" alt="Loading">
-```
+This spinner uses the loading state itself to communicate a core idea:
 
-## Local Preview
+**independent validators working toward shared consensus.**
 
-```bash
-python3 -m http.server 4173
-```
+## License
 
-Then open port `4173`.
-
-## Submission
-
-Designed and built as a community contribution for the GenLayer Portal loading experience.
+Created as a GenLayer Community Builder submission concept.

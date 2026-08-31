@@ -5,170 +5,256 @@
   fill="none"
   xmlns="http://www.w3.org/2000/svg"
   role="img"
-  aria-label="Loading"
+  aria-label="GenLayer consensus loading"
 >
   <style>
     :root {
-      --genlayer-blue: #110FFF;
+      --gl-blue: #110FFF;
+      --gl-violet: #817DFF;
     }
 
-    .orbit {
+    .network-line {
+      stroke: var(--gl-blue);
+      stroke-width: 0.8;
+      stroke-opacity: 0.18;
+      stroke-dasharray: 2 3;
+      animation: network 2.4s ease-in-out infinite;
+    }
+
+    .ring {
+      fill: none;
+      stroke: var(--gl-violet);
+      stroke-width: 1.2;
+      stroke-linecap: round;
+      stroke-dasharray: 5 9;
       transform-origin: 32px 32px;
-      animation: consensusCycle 1.6s cubic-bezier(.65,0,.35,1) infinite;
+      animation:
+        ringRotate 3s linear infinite,
+        ringPulse 2.4s ease-in-out infinite;
     }
 
-    .node {
-      fill: var(--genlayer-blue);
+    .validator {
+      fill: var(--gl-blue);
+      transform-origin: center;
     }
 
-    .o1 {
-      --angle: 0deg;
+    .v1 { animation: validator 2.4s ease-in-out infinite 0s; }
+    .v2 { animation: validator 2.4s ease-in-out infinite .12s; }
+    .v3 { animation: validator 2.4s ease-in-out infinite .24s; }
+    .v4 { animation: validator 2.4s ease-in-out infinite .36s; }
+    .v5 { animation: validator 2.4s ease-in-out infinite .48s; }
+    .v6 { animation: validator 2.4s ease-in-out infinite .60s; }
+
+    .pulse {
+      fill: var(--gl-violet);
+      opacity: 0;
     }
 
-    .o2 {
-      --angle: 72deg;
-      animation-delay: -.06s;
-      opacity: .9;
-    }
-
-    .o3 {
-      --angle: 144deg;
-      animation-delay: -.12s;
-      opacity: .78;
-    }
-
-    .o4 {
-      --angle: 216deg;
-      animation-delay: -.18s;
-      opacity: .68;
-    }
-
-    .o5 {
-      --angle: 288deg;
-      animation-delay: -.24s;
-      opacity: .58;
-    }
+    .p1 { animation: pulse 2.4s ease-out infinite 0s; }
+    .p2 { animation: pulse 2.4s ease-out infinite .12s; }
+    .p3 { animation: pulse 2.4s ease-out infinite .24s; }
+    .p4 { animation: pulse 2.4s ease-out infinite .36s; }
+    .p5 { animation: pulse 2.4s ease-out infinite .48s; }
+    .p6 { animation: pulse 2.4s ease-out infinite .60s; }
 
     .core {
       transform-origin: 32px 32px;
-      animation: consensusCore 1.6s ease-in-out infinite;
+      animation: core 2.4s ease-in-out infinite;
+    }
+
+    .core-outer {
+      fill: var(--gl-blue);
+      fill-opacity: .12;
+      stroke: var(--gl-violet);
+      stroke-width: 1;
     }
 
     .core-shape {
-      fill: var(--genlayer-blue);
+      fill: var(--gl-blue);
     }
 
-    @keyframes consensusCycle {
+    .core-inner {
+      fill: var(--gl-violet);
+      transform-origin: 32px 32px;
+      animation: coreInner 2.4s ease-in-out infinite;
+    }
+
+    @keyframes validator {
+      0%, 100% {
+        opacity: .42;
+        transform: scale(.78);
+      }
+
+      30% {
+        opacity: .78;
+        transform: scale(1);
+      }
+
+      50%, 62% {
+        opacity: 1;
+        transform: scale(1.22);
+      }
+
+      78% {
+        opacity: .68;
+        transform: scale(.9);
+      }
+    }
+
+    @keyframes pulse {
       0% {
-        transform: rotate(var(--angle)) scale(1);
+        opacity: 0;
+        transform: scale(.4);
       }
 
-      32% {
-        transform:
-          rotate(calc(var(--angle) + 115deg))
-          scale(1);
-      }
-
-      48% {
-        transform:
-          rotate(calc(var(--angle) + 175deg))
-          scale(.62);
-      }
-
-      60% {
-        transform:
-          rotate(calc(var(--angle) + 205deg))
-          scale(.62);
-      }
-
-      76% {
-        transform:
-          rotate(calc(var(--angle) + 275deg))
-          scale(.88);
-      }
-
-      100% {
-        transform:
-          rotate(calc(var(--angle) + 360deg))
-          scale(1);
-      }
-    }
-
-    @keyframes consensusCore {
-      0%,
-      32% {
-        transform: rotate(0deg) scale(.76);
-        opacity: .62;
-      }
-
-      48% {
-        transform: rotate(90deg) scale(.94);
-        opacity: .86;
-      }
-
-      54%,
-      60% {
-        transform: rotate(180deg) scale(1.14);
+      12% {
         opacity: 1;
       }
 
-      76% {
-        transform: rotate(270deg) scale(.9);
-        opacity: .82;
+      40% {
+        opacity: 0;
+        transform: scale(1.7);
       }
 
       100% {
-        transform: rotate(360deg) scale(.76);
-        opacity: .62;
+        opacity: 0;
+      }
+    }
+
+    @keyframes network {
+      0%, 100% {
+        stroke-opacity: .12;
+      }
+
+      45%, 65% {
+        stroke-opacity: .5;
+      }
+    }
+
+    @keyframes ringRotate {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes ringPulse {
+      0%, 100% {
+        opacity: .28;
+      }
+
+      50% {
+        opacity: .9;
+      }
+    }
+
+    @keyframes core {
+      0%, 28% {
+        transform: scale(.78) rotate(0deg);
+      }
+
+      48%, 62% {
+        transform: scale(1.08) rotate(45deg);
+      }
+
+      76% {
+        transform: scale(.9) rotate(90deg);
+      }
+
+      100% {
+        transform: scale(.78) rotate(180deg);
+      }
+    }
+
+    @keyframes coreInner {
+      0%, 30% {
+        transform: scale(.65);
+        opacity: .45;
+      }
+
+      52%, 64% {
+        transform: scale(1.35);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(.65);
+        opacity: .45;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .orbit,
-      .core {
-        animation-duration: 4s;
+      .network-line,
+      .ring,
+      .validator,
+      .pulse,
+      .core,
+      .core-inner {
+        animation: none;
+      }
+
+      .validator {
+        opacity: .8;
+      }
+
+      .ring {
+        opacity: .65;
       }
     }
   </style>
 
-  <g class="orbit o1">
-    <circle class="node" cx="32" cy="6" r="4"/>
+  <!-- Validator-to-core communication network -->
+  <g class="network">
+    <line class="network-line" x1="32" y1="5" x2="32" y2="32"/>
+    <line class="network-line" x1="55.4" y1="18.5" x2="32" y2="32"/>
+    <line class="network-line" x1="55.4" y1="45.5" x2="32" y2="32"/>
+    <line class="network-line" x1="32" y1="59" x2="32" y2="32"/>
+    <line class="network-line" x1="8.6" y1="45.5" x2="32" y2="32"/>
+    <line class="network-line" x1="8.6" y1="18.5" x2="32" y2="32"/>
   </g>
 
-  <g class="orbit o2">
-    <circle class="node" cx="32" cy="6" r="4"/>
-  </g>
+  <!-- Consensus acknowledgement ring -->
+  <circle class="ring" cx="32" cy="32" r="24"/>
 
-  <g class="orbit o3">
-    <circle class="node" cx="32" cy="6" r="4"/>
-  </g>
-
-  <g class="orbit o4">
-    <circle class="node" cx="32" cy="6" r="4"/>
-  </g>
-
-  <g class="orbit o5">
-    <circle class="node" cx="32" cy="6" r="4"/>
-  </g>
-
+  <!-- Central intelligent-contract core -->
   <g class="core">
+    <circle class="core-outer" cx="32" cy="32" r="9"/>
     <path
       class="core-shape"
       fill-rule="evenodd"
+      clip-rule="evenodd"
       d="
-        M32 20
-        L44 32
-        L32 44
-        L20 32
+        M32 24
+        L40 32
+        L32 40
+        L24 32
         Z
-
-        M32 26
-        L38 32
-        L32 38
-        L26 32
+        M32 28
+        L36 32
+        L32 36
+        L28 32
         Z
       "
-      clip-rule="evenodd"
     />
+    <circle class="core-inner" cx="32" cy="32" r="2.2"/>
+  </g>
+
+  <!-- Six independent validators -->
+  <g>
+    <circle class="validator v1" cx="32" cy="5" r="2.7"/>
+    <circle class="validator v2" cx="55.4" cy="18.5" r="2.7"/>
+    <circle class="validator v3" cx="55.4" cy="45.5" r="2.7"/>
+    <circle class="validator v4" cx="32" cy="59" r="2.7"/>
+    <circle class="validator v5" cx="8.6" cy="45.5" r="2.7"/>
+    <circle class="validator v6" cx="8.6" cy="18.5" r="2.7"/>
+  </g>
+
+  <!-- Information pulses -->
+  <g>
+    <circle class="pulse p1" cx="32" cy="5" r="1.3"/>
+    <circle class="pulse p2" cx="55.4" cy="18.5" r="1.3"/>
+    <circle class="pulse p3" cx="55.4" cy="45.5" r="1.3"/>
+    <circle class="pulse p4" cx="32" cy="59" r="1.3"/>
+    <circle class="pulse p5" cx="8.6" cy="45.5" r="1.3"/>
+    <circle class="pulse p6" cx="8.6" cy="18.5" r="1.3"/>
   </g>
 </svg>
